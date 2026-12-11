@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "plugin": "zpm-zsh/pr-os-icon",
+  "name": "OS icon",
+  "description": "Logo of the operating system (Nerd Font glyph) read from os-release.",
+  "target": "segment",
+  "side": "left",
+  "variable": "pr_os_icon",
+  "async": false,
+  "requires": {
+    "plugins": [
+      "zpm-zsh/colors"
+    ]
+  },
+  "settings": {
+    "PR_OS_ICON_OVERRIDE": {
+      "type": "string",
+      "default": "",
+      "description": "Glyph or text to show instead of the detected logo. Empty means auto-detect."
+    }
+  },
+  "variants": [
+    {
+      "id": "icon",
+      "description": "Operating system logo.",
+      "sample": [
+        {
+          "text": "",
+          "style": [
+            "blue"
+          ]
+        }
+      ]
+    }
+  ]
+}
