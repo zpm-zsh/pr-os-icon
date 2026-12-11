@@ -13,6 +13,11 @@
     ]
   },
   "settings": {
+    "PR_OS_ICON_RELEASE_FILE": {
+      "type": "string",
+      "default": "/etc/os-release",
+      "description": "File to read ID and ID_LIKE from; /usr/lib/os-release is used when it is unreadable."
+    },
     "PR_OS_ICON_OVERRIDE": {
       "type": "string",
       "default": "",

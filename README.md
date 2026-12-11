@@ -15,7 +15,7 @@ Set these before the prompt is drawn; they are read on every prompt.
 | Variable | Default | Description |
 |---|---|---|
 | `PR_OS_ICON_OVERRIDE` | empty | Text or glyph shown instead of the detected logo. Empty means auto-detect |
-| `PR_OS_ICON_RELEASE_FILE` | `/etc/os-release` | File to read the ID from (used by the tests) |
+| `PR_OS_ICON_RELEASE_FILE` | `/etc/os-release` | File to read ID and ID_LIKE from; falls back to `/usr/lib/os-release` when unreadable. Unknown IDs use the first known word of ID_LIKE. |
 
 ## Glyphs
 

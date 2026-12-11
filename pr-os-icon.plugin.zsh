@@ -13,13 +13,40 @@ fi
 typeset -g pr_os_icon
 typeset -g _pr_os_icon_key _pr_os_icon_glyph
 
+# Sets REPLY to the glyph of a known distribution id; returns 1 for an unknown id.
+_pr_os_icon_lookup() {
+  case "$1" in
+    arch|cachyos) REPLY='' ;;
+    ubuntu)       REPLY='' ;;
+    debian)       REPLY='' ;;
+    fedora)       REPLY='' ;;
+    alpine)       REPLY='' ;;
+    nixos)        REPLY='' ;;
+    opensuse*)    REPLY='' ;;
+    gentoo)       REPLY='' ;;
+    manjaro)      REPLY='' ;;
+    endeavouros)  REPLY='' ;;
+    centos)       REPLY='' ;;
+    rhel)         REPLY='' ;;
+    raspbian)     REPLY='' ;;
+    linuxmint)    REPLY='' ;;
+    pop)          REPLY='' ;;
+    void)         REPLY='' ;;
+    *)            return 1 ;;
+  esac
+  return 0
+}
+
 _pr_os_icon_detect() {
-  local file="$PR_OS_ICON_RELEASE_FILE" line id=''
+  local file="$PR_OS_ICON_RELEASE_FILE" line id='' like='' REPLY
+  local tux=''
 
   if [[ "$OSTYPE" == darwin* ]]; then
     _pr_os_icon_glyph=''
     return
   fi
+
+  [[ -r "$file" || "$file" != /etc/os-release ]] || file=/usr/lib/os-release
 
   if [[ -r "$file" ]]; then
     local content
@@ -28,30 +55,21 @@ _pr_os_icon_detect() {
       if [[ "$line" == ID=* ]]; then
         id="${line#ID=}"
         id="${id//[\"\']/}"
-        break
+      elif [[ "$line" == ID_LIKE=* ]]; then
+        like="${line#ID_LIKE=}"
+        like="${like//[\"\']/}"
       fi
     done
   fi
 
-  case "$id" in
-    arch|cachyos) _pr_os_icon_glyph='' ;;
-    ubuntu)       _pr_os_icon_glyph='' ;;
-    debian)       _pr_os_icon_glyph='' ;;
-    fedora)       _pr_os_icon_glyph='' ;;
-    alpine)       _pr_os_icon_glyph='' ;;
-    nixos)        _pr_os_icon_glyph='' ;;
-    opensuse*)    _pr_os_icon_glyph='' ;;
-    gentoo)       _pr_os_icon_glyph='' ;;
-    manjaro)      _pr_os_icon_glyph='' ;;
-    endeavouros)  _pr_os_icon_glyph='' ;;
-    centos)       _pr_os_icon_glyph='' ;;
-    rhel)         _pr_os_icon_glyph='' ;;
-    raspbian)     _pr_os_icon_glyph='' ;;
-    linuxmint)    _pr_os_icon_glyph='' ;;
-    pop)          _pr_os_icon_glyph='' ;;
-    void)         _pr_os_icon_glyph='' ;;
-    *)            _pr_os_icon_glyph='' ;;
-  esac
+  _pr_os_icon_glyph=$tux
+  local candidate
+  for candidate in $id ${=like}; do
+    if _pr_os_icon_lookup "$candidate"; then
+      _pr_os_icon_glyph=$REPLY
+      return
+    fi
+  done
 }
 
 _pr_os_icon() {

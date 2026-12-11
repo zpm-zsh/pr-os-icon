@@ -48,6 +48,16 @@ PR_OS_ICON_OVERRIDE='X'
 run_hooks
 assert_eq ' X' "$(plain "$pr_os_icon")" 'PR_OS_ICON_OVERRIDE set after load is used'
 
+PR_OS_ICON_OVERRIDE=
+PR_OS_ICON_RELEASE_FILE="$tmp/like"
+print -rl -- 'ID=garuda' 'ID_LIKE="arch"' >| "$PR_OS_ICON_RELEASE_FILE"
+run_hooks
+assert_eq " $expect[cachyos]" "$(plain "$pr_os_icon")" 'ID_LIKE=arch for an unknown ID'
+PR_OS_ICON_RELEASE_FILE="$tmp/like2"
+print -rl -- 'ID=zorin' 'ID_LIKE="mystery ubuntu debian"' >| "$PR_OS_ICON_RELEASE_FILE"
+run_hooks
+assert_eq " $expect[ubuntu]" "$(plain "$pr_os_icon")" 'first known word of ID_LIKE wins'
+
 PR_OS_ICON_OVERRIDE='%'
 run_hooks
 assert_eq 0 "$(plain "$pr_os_icon" | grep -c '%{')" 'a literal % does not open a prompt escape'
